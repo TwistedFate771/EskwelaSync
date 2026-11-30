@@ -67,10 +67,24 @@
                     placeholder="Search tasks, subjects..."
                 >
             </div>
-
+           
+            
             <div class="profile">
-                <i class="fas fa-bell"></i>
+                <span class="notification-icon">
+                    <i class="fas fa-bell" id="notificationBell"></i>
+                    <span id="notificationCount" class="notification-count">0</span>
+                </span>
                 <div class="profile-circle">S</div>
+
+                <div class="notification-panel" id="notificationPanel" hidden>
+                    <div class="notification-header">
+                        <h3>Notifications</h3>
+                        <button id="closeNotifications">×</button>
+                    </div>
+
+                    <div class="notification-list" id="notificationList">
+                    </div>
+                </div>
             </div>
 
         </header>
