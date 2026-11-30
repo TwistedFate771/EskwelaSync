@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Study Planner | EskwelaSync</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+
+<div class="app-container">
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            <i class="fas fa-graduation-cap"></i>
+            <h2>Eskwela<span>Sync</span></h2>
+            <p>AI-Powered Study Planner</p>
+        </div>
+
+        <nav>
+            <a href="index.html" class="nav-link">
+                <i class="fas fa-house"></i> Dashboard
+            </a>
+
+            <a href="tasks.html" class="nav-link">
+                <i class="fas fa-clipboard-check"></i> My Tasks
+            </a>
+
+            <a href="planner.html" class="nav-link active">
+                <i class="fas fa-calendar-days"></i> Study Planner
+            </a>
+
+            <a href="#" class="nav-link">
+                <i class="fas fa-chart-simple"></i> Progress
+            </a>
+
+            <a href="settings.html" class="nav-link">
+                <i class="fas fa-gear"></i> Settings
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <i class="fas fa-star"></i>
+            <h3>Study Smart.</h3>
+            <p>Achieve More!</p>
+        </div>
+
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input type="text"
+                placeholder="Search tasks, subjects...">
+            </div>
+
+            <div class="profile">
+                <i class="fas fa-bell"></i>
+                <div class="profile-circle">S</div>
+            </div>
+
+        </header>
+
+        <section class="welcome-section">
+            <div>
+                <h1>AI Study Planner</h1>
+                <p>Let AI organize your study sessions based on your availability.</p>
+            </div>
+        </section>
+
+        <!-- STUDY PREFERENCES -->
+
+        <section class="content-card planner-container">
+
+            <div class="card-header">
+                <h2>
+                    <i class="fas fa-sliders"></i>
+                    Study Preferences
+                </h2>
+            </div>
+
+            <div class="planner-form">
+
+                <h3>Available Study Days</h3>
+                <p>Select the days when you are available to study.</p>
+
+                <div class="days-container">
+
+                    <label>
+                        <input type="checkbox" name="availableDays" value="Monday" checked>
+                        Monday
+                    </label>
+
+                    <label>
+                        <input type="checkbox" name="availableDays" value="Tuesday" checked>
+                        Tuesday
+                    </label>
+
+                    <label>
+                        <input type="checkbox" name="availableDays" value="Wednesday" checked>
+                        Wednesday
+                    </label>
+
+                    <label>
+                        <input type="checkbox" name="availableDays" value="Thursday" checked>
+                        Thursday
+                    </label>
+
+                    <label>
+                        <input type="checkbox" name="availableDays" value="Friday" checked>
+                        Friday
+                    </label>
+
+                    <label>
+                        <input type="checkbox" name="availableDays" value="Saturday">
+                        Saturday
+                    </label>
+
+                    <label>
+                        <input type="checkbox" name="availableDays" value="Sunday">
+                        Sunday
+                    </label>
+
+                </div>
+
+                <div class="planner-fields">
+
+                    <div>
+                        <label for="studyStartTime">Study Start Time</label>
+                        <input type="time" id="studyStartTime" value="16:00">
+                    </div>
+
+                    <div>
+                        <label for="studyEndTime">Study End Time</label>
+                        <input type="time" id="studyEndTime" value="20:00">
+                    </div>
+
+                    <div>
+                        <label for="sessionDuration">Session Duration</label>
+                        <select id="sessionDuration">
+                            <option value="25">25 minutes</option>
+                            <option value="45" selected>45 minutes</option>
+                            <option value="60">60 minutes</option>
+                            <option value="90">90 minutes</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label for="breakDuration">Break Duration</label>
+                        <select id="breakDuration">
+                            <option value="5">5 minutes</option>
+                            <option value="10">10 minutes</option>
+                            <option value="15" selected>15 minutes</option>
+                            <option value="20">20 minutes</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                
+                <div class="planner-buttons">
+
+                    <button type="button" id="generatePlanBtn" class="primary-btn">
+                        <i class="fas fa-wand-magic-sparkles"></i>
+                        Generate Study Plan
+                    </button>
+
+                    <button type="button" id="clearPlanBtn" class="clear-plan-btn">
+                        <i class="fas fa-trash"></i>
+                        Clear Study Plan
+                    </button>
+
+                </div>
+
+
+                <p id="plannerMessage"></p>
+
+            </div>
+
+        </section>
+
+        <!-- GENERATED STUDY PLAN -->
+
+        <section class="content-card generated-plan-container">
+
+            <div class="card-header">
+                <h2>
+                    <i class="fas fa-calendar-week"></i>
+                    Your Generated Study Plan
+                </h2>
+            </div>
+
+            <div id="studyPlanResults" class="study-plan-results">
+
+                <div class="empty-state">
+                    <i class="fas fa-calendar-check"></i>
+                    <h3>No Study Plan Yet</h3>
+                    <p>Set your study preferences and click Generate Study Plan to get started.</p>
+                </div>
+
+            </div>
+
+            <!-- AI CATCH-UP SUGGESTION -->
+            <div id="catchUpResults" class="catch-up-results"></div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script src="js/storage.js"></script>
+<script src="js/planner.js"></script>
+
+</body>
+</html>

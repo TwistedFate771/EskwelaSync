@@ -1,0 +1,19 @@
+{
+    "name": "eskewlasync",
+    "version": "1.0.0",
+    "description": "AI-Powered Student Study Planner",
+    "main": "server/server.js",
+    "scripts": {
+        "start": "node server/server.js",
+        "dev": "nodemon server/server.js"
+    },
+    "devDependencies": {
+        "nodemon": "^3.1.14"
+    },
+    "dependencies": {
+        "@google/generative-ai": "^0.24.1",
+        "dotenv": "^18.0.10",
+        "express": "^5.3.0"
+    }
+    
+}

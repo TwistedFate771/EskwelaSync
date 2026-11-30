@@ -1,0 +1,245 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>EskwelaSync | Student Study Planner</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+
+<div class="app-container">
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            <i class="fas fa-graduation-cap"></i>
+            <h2>Eskwela<span>Sync</span></h2>
+            <p>AI-Powered Study Planner</p>
+        </div>
+
+        <nav>
+            <a href="#" class="nav-link active">
+                <i class="fas fa-house"></i> Dashboard
+            </a>
+
+            <a href="tasks.html" class="nav-link">
+                <i class="fas fa-list-check"></i>
+                <span>My Tasks</span>
+            </a>
+
+            <a href="planner.html" class="nav-link">
+                <i class="fas fa-calendar-days"></i> Study Planner
+            </a>
+
+            <a href="#progressSection" class="nav-link">
+                <i class="fas fa-chart-simple"></i> Progress
+            </a>
+
+            <a href="settings.html" class="nav-link">
+                <i class="fas fa-gear"></i> Settings
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <i class="fas fa-star"></i>
+            <h3>Study Smart.</h3>
+            <p>Achieve More!</p>
+        </div>
+
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input
+                    type="text"
+                    id="dashboardSearch"
+                    placeholder="Search tasks, subjects..."
+                >
+            </div>
+
+            <div class="profile">
+                <i class="fas fa-bell"></i>
+                <div class="profile-circle">S</div>
+            </div>
+
+        </header>
+
+        <!-- DASHBOARD SEARCH RESULTS -->
+        <div id="dashboardSearchResults" class="dashboard-search-results"></div>
+
+        <section class="welcome-section">
+
+            <div>
+                <h1>Good afternoon, Student!</h1>
+                <p>Here is your study overview.</p>
+            </div>
+
+            <div class="today-date" id="currentDate"></div>
+
+        </section>
+
+        
+        <section class="stats-grid">
+
+            <div class="stat-card">
+                <div class="stat-icon blue">
+                    <i class="fas fa-clipboard-list"></i>
+                </div>
+                <div>
+                    <p>Tasks Due</p>
+                    <h2 id="tasksDueCount">0</h2>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon green">
+                    <i class="fas fa-clock"></i>
+                </div>
+                <div>
+                    <p>Study Hours</p>
+                    <h2 id="studyHoursCount">0h</h2>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon purple">
+                    <i class="fas fa-circle-check"></i>
+                </div>
+                <div>
+                    <p>Completed</p>
+                    <h2 id="completedTasksCount">0</h2>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon orange">
+                    <i class="fas fa-calendar-days"></i>
+                </div>
+                <div>
+                    <p>Upcoming Exams</p>
+                    <h2 id="upcomingExamsCount">0</h2>
+                </div>
+            </div>
+
+        </section>
+
+
+        <section class="dashboard-grid">
+
+            <div class="content-card">
+
+                <div class="card-header">
+                    <h2><i class="fas fa-calendar-week"></i> Weekly Study Schedule</h2>
+
+                    <a href="planner.html" class="primary-btn">
+                        <i class="fas fa-wand-magic-sparkles"></i>
+                        Generate New Plan
+                    </a>
+                </div>
+
+                <div id="upcomingStudySessions" class="upcoming-study-sessions">
+
+                    <div class="empty-state">
+                        <i class="fas fa-calendar-check"></i>
+                        <h3>No Study Sessions Yet</h3>
+                        <p>Generate a study plan to see your upcoming sessions here.</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="right-column">
+
+                <div class="content-card">
+
+                    <div class="card-header">
+                        <h2><i class="fas fa-clock"></i> Upcoming Deadlines</h2>
+                        <a href="#">View All →</a>
+                    </div>
+
+                    <div id="upcomingDeadlines">
+
+                        <div class="empty-state">
+                            <i class="fas fa-calendar-check"></i>
+                            <h3>No Upcoming Deadlines</h3>
+                            <p>Your pending tasks will appear here.</p>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="content-card progress-card" id="progressSection">
+
+                    <div class="card-header">
+                        <h2><i class="fas fa-chart-simple"></i> Your Progress</h2>
+                        <a href="#">View Details →</a>
+                    </div>
+
+                    
+                <div class="progress-content">
+
+                    <div class="progress-circle" id="progressPercentage">
+                        0%
+                    </div>
+
+                    <div>
+                        <h4>Overall Progress</h4>
+
+                        <div class="progress-bar">
+                            <div id="progressBarFill"></div>
+                        </div>
+
+                        <p id="progressMessage">Start completing your tasks!</p>
+                    </div>
+
+                </div>
+
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <section class="study-tip">
+
+            <i class="fas fa-lightbulb"></i>
+
+            <div>
+                <h3>Study Tip</h3>
+                <p id="studyTipText">
+                    Break large tasks into smaller sessions (25–45 minutes) for better focus and retention.
+                </p>
+            </div>
+
+            <button onclick="window.location.href='planner.html'">
+                Let's Plan! →
+            </button>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script src="js/storage.js"></script>
+<script src="js/tasks.js"></script>
+<script src="js/planner.js"></script>
+<script src="js/dashboard.js"></script>
+<script src="js/app.js"></script>
+
+</body>
+</html>

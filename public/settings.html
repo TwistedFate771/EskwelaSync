@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Settings | EskwelaSync</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+
+    <div class="app-container">
+
+        <aside class="sidebar">
+
+            <div class="logo">
+                <i class="fas fa-graduation-cap"></i>
+                <h2>Eskwela<span>Sync</span></h2>
+                <p>AI-Powered Study Planner</p>
+            </div>
+
+            <nav>
+                <a href="index.html" class="nav-link">
+                    <i class="fas fa-house"></i> Dashboard
+                </a>
+
+                <a href="tasks.html" class="nav-link">
+                    <i class="fas fa-list-check"></i>
+                    <span>My Tasks</span>
+                </a>
+
+                <a href="planner.html" class="nav-link">
+                    <i class="fas fa-calendar-days"></i> Study Planner
+                </a>
+
+                <a href="index.html#progressSection" class="nav-link">
+                    <i class="fas fa-chart-simple"></i> Progress
+                </a>
+
+                <a href="settings.html" class="nav-link active">
+                    <i class="fas fa-gear"></i> Settings
+                </a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <i class="fas fa-star"></i>
+                <h3>Study Smart.</h3>
+                <p>Achieve More!</p>
+            </div>
+
+        </aside>
+
+        <main class="main-content">
+
+            <header class="topbar">
+                <div>
+                    <h2>Settings</h2>
+                </div>
+            </header>
+
+            <section class="welcome-section">
+                <div>
+                    <h1>Settings</h1>
+                    <p>Manage your study planner preferences.</p>
+                </div>
+            </section>
+
+            <!-- STUDY PREFERENCES -->
+            <section class="content-card settings-card">
+
+                <div class="card-header">
+                    <h2>
+                        <i class="fas fa-clock"></i>
+                        Study Preferences
+                    </h2>
+                </div>
+
+                <div class="settings-group">
+
+                    <label for="defaultSessionDuration">
+                        Default Study Session Duration
+                    </label>
+
+                    <select id="defaultSessionDuration">
+                        <option value="25">25 minutes</option>
+                        <option value="45" selected>45 minutes</option>
+                        <option value="60">60 minutes</option>
+                        <option value="90">90 minutes</option>
+                    </select>
+
+                </div>
+
+                <div class="settings-group">
+
+                    <label for="defaultBreakDuration">
+                        Default Break Duration
+                    </label>
+
+                    <select id="defaultBreakDuration">
+                        <option value="5">5 minutes</option>
+                        <option value="10">10 minutes</option>
+                        <option value="15" selected>15 minutes</option>
+                        <option value="20">20 minutes</option>
+                    </select>
+
+                </div>
+
+                <div class="settings-buttons">
+
+                    <button id="saveStudyPreferences" class="primary-btn">
+                        <i class="fas fa-save"></i>
+                        Save Preferences
+                    </button>
+
+                    <button id="resetStudyPreferences" class="reset-btn">
+                        <i class="fas fa-rotate-left"></i>
+                        Reset to Default
+                    </button>
+
+                </div>
+
+                <p id="settingsMessage"></p>
+
+                        </section>
+
+            <!-- RESET CONFIRMATION MODAL -->
+            <div id="resetConfirmModal" class="modal-overlay">
+
+                <div class="delete-modal">
+
+                    <div class="delete-icon">
+                        !
+                    </div>
+
+                    <h2>Reset Preferences?</h2>
+
+                    <p>
+                        Are you sure you want to restore the default
+                        study preferences?
+                    </p>
+
+                    <div class="delete-modal-buttons">
+
+                        <button id="cancelResetBtn" class="cancel-delete-btn">
+                            Cancel
+                        </button>
+
+                        <button id="confirmResetBtn" class="confirm-delete-btn">
+                            Reset Preferences
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </main>
+
+    </div>
+
+<script src="js/settings.js"></script>
+
+</body>
+</html>

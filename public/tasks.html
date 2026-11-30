@@ -1,0 +1,274 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Tasks | EskwelaSync</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+
+<div class="app-container">
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            <i class="fas fa-graduation-cap"></i>
+            <h2>Eskwela<span>Sync</span></h2>
+            <p>AI-Powered Study Planner</p>
+        </div>
+
+        <nav>
+            <a href="index.html" class="nav-link">
+                <i class="fas fa-house"></i> Dashboard
+            </a>
+
+            <a href="tasks.html" class="nav-link active">
+                <i class="fas fa-clipboard-check"></i> My Tasks
+            </a>
+
+            <a href="planner.html" class="nav-link">
+                <i class="fas fa-calendar-days"></i> Study Planner
+            </a>
+
+            <a href="#" class="nav-link">
+                <i class="fas fa-chart-simple"></i> Progress
+            </a>
+
+            <a href="settings.html" class="nav-link">
+                <i class="fas fa-gear"></i> Settings
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <i class="fas fa-star"></i>
+            <h3>Study Smart.</h3>
+            <p>Achieve More!</p>
+        </div>
+
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input type="text" id="searchTask"
+                placeholder="Search tasks, subjects...">
+            </div>
+
+            <div class="profile">
+                <i class="fas fa-bell"></i>
+                <div class="profile-circle">S</div>
+            </div>
+
+        </header>
+
+        <section class="welcome-section">
+            <div>
+                <h1>My Tasks</h1>
+                <p>Organize your academic responsibilities.</p>
+            </div>
+        </section>
+
+        <section class="stats-grid">
+
+            <div class="stat-card">
+                <div class="stat-icon blue">
+                    <i class="fas fa-clipboard-list"></i>
+                </div>
+                <div>
+                    <p>Total Tasks</p>
+                    <h2 id="totalTasks">0</h2>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon orange">
+                    <i class="fas fa-clock"></i>
+                </div>
+                <div>
+                    <p>Pending</p>
+                    <h2 id="pendingTasks">0</h2>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon green">
+                    <i class="fas fa-circle-check"></i>
+                </div>
+                <div>
+                    <p>Completed</p>
+                    <h2 id="completedTasks">0</h2>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon purple">
+                    <i class="fas fa-calendar-days"></i>
+                </div>
+                <div>
+                    <p>Upcoming</p>
+                    <h2 id="upcomingTasks">0</h2>
+                </div>
+            </div>
+
+        </section>
+
+        <section class="content-card task-container">
+
+            <div class="card-header">
+                <h2><i class="fas fa-list-check"></i> Task List</h2>
+
+                <button class="primary-btn" id="addTaskBtn">
+                    <i class="fas fa-plus"></i> Add New Task
+                </button>
+            </div>
+
+            <div class="task-filters">
+
+                <select id="filterType">
+                    <option value="all">All Types</option>
+                    <option value="Assignment">Assignment</option>
+                    <option value="Quiz">Quiz</option>
+                    <option value="Exam">Exam</option>
+                    <option value="Project">Project</option>
+                </select>
+
+                <select id="filterStatus">
+                    <option value="all">All Statuses</option>
+                    <option value="Pending">Pending</option>
+                    <option value="Completed">Completed</option>
+                </select>
+
+            </div>
+
+            <div id="taskList" class="task-list">
+
+                <div class="empty-state">
+                    <i class="fas fa-folder-open"></i>
+                    <h3>No tasks yet</h3>
+                    <p>Add your first academic task to get started.</p>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<!-- ADD TASK MODAL -->
+
+<div class="modal-overlay" id="taskModal">
+
+    <div class="modal">
+
+        <div class="modal-header">
+            <h2 id="modalTitle">Add New Task</h2>
+            <button id="closeModal">&times;</button>
+        </div>
+
+        <form id="taskForm">
+
+            <input type="hidden" id="taskId">
+
+            <label for="taskName">Task Name</label>
+            <input type="text" id="taskName"
+            placeholder="Enter task name" required>
+
+            <label for="taskSubject">Subject</label>
+            <input type="text" id="taskSubject"
+            placeholder="Enter subject" required>
+
+            <label for="taskType">Task Type</label>
+            <select id="taskType" required>
+                <option value="">Select type</option>
+                <option value="Assignment">Assignment</option>
+                <option value="Quiz">Quiz</option>
+                <option value="Exam">Exam</option>
+                <option value="Project">Project</option>
+            </select>
+
+            <label for="taskDate">Due Date</label>
+            <input type="date" id="taskDate" required>
+
+            <label for="taskTime">Due Time</label>
+            <input type="time" id="taskTime" required>
+
+            <label for="taskPriority">Priority</label>
+            <select id="taskPriority" required>
+                <option value="Low">Low</option>
+                <option value="Medium" selected>Medium</option>
+                <option value="High">High</option>
+            </select>
+
+            <label for="taskDescription">Description</label>
+            <textarea id="taskDescription"
+            placeholder="Additional details (optional)"></textarea>
+
+            <label for="taskDifficulty">Difficulty Level</label>
+
+            <select id="taskDifficulty" required>
+                <option value="Easy">Easy</option>
+                <option value="Moderate" selected>Moderate</option>
+                <option value="Difficult">Difficult</option>
+            </select>
+
+            <button type="submit" class="save-task-btn">
+                Save Task
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<!-- Delete Confirmation Modal -->
+<div class="modal-overlay" id="deleteModal">
+    <div class="delete-modal">
+        <div class="delete-icon">
+            <span>!</span>
+        </div>
+
+        <h2>Delete Task?</h2>
+
+        <p>
+            Are you sure you want to delete this task?
+            This action cannot be undone.
+        </p>
+
+        <div class="delete-modal-buttons">
+            <button type="button" id="cancelDeleteBtn" class="cancel-delete-btn">
+                Cancel
+            </button>
+
+            <button type="button" id="confirmDeleteBtn" class="confirm-delete-btn">
+                Delete Task
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- Success Notification -->
+<div class="success-message" id="successMessage">
+    <i class="fas fa-circle-check"></i>
+    Task successfully deleted!
+</div>
+
+
+<script src="js/storage.js"></script>
+<script src="js/tasks.js"></script>
+
+</body>
+</html>
